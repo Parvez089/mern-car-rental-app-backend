@@ -1,17 +1,25 @@
-const express = require("express")
-const cors = require("cors")
-
-require("dotenv").config();
+import express from "express";
+import cors from "cors";
+import connectDB from "./configs/db.js";
+import "dotenv/config";
+import userRouter from "./routes/userRoutes.js";
+import ownerRouter from "./routes/ownerRoutes.js";
 
 
 // Initialize Express App
 const app = express();
+
+
+//connect Database
+await connectDB();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
 app.get('/', (req,res)=> res.send("server is running"))
+app.use('/api/user', userRouter)
+app.use('/api/owner', ownerRouter)
 
 const PORT = process.env.PORT || 3000;
 
