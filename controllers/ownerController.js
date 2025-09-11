@@ -135,7 +135,7 @@ export const getDashboardData = async (req, res) => {
         SourceTextModule({ createdAt: -1 })
 
         const pendingBookings = await Booking.find({ owner: _id, status: "pending" })
-        const completeBookings = await Booking.find({ owner: _id, status: "confirmed" })
+        const completedBookings = await Booking.find({ owner: _id, status: "confirmed" })
 
         // Calculate monthlyRevenue from bookings where status is confiremed
         const monthlyRevenue = bookings.slice().filter(booking => booking.status === 'confirmed').reduce((acc, booking) => (acc + booking.price), 0);
@@ -145,11 +145,49 @@ export const getDashboardData = async (req, res) => {
             totalBookings: bookings.length,
             pendingBookings: pendingBookings.length,
             completedBookings: completedBookings.length,
-            recentBookings: bookings.slice(0, 3)
+            recentBookings: bookings.slice(0, 3),
+            monthlyRevenue
         }
+
+        res.json({ success: true, dashboardData })
     } catch (error) {
         console.log(error.message);
         res.json({ success: false, message: error.message })
     }
 }
 
+
+// API to update user image
+
+export const updateUserImage = async (req, res) => {
+    try {
+        const { _id } = req.user;
+
+        const imageFile = req.file;
+
+        const fileBuffer = fs.readFileSync(imageFile.path)
+        const response = await imagekit.upload({
+            file: fileBuffer,
+            fileName: imageFile.originalname,
+            folder: '/users'
+        })
+
+
+        // optimization through imagekit URL transformation
+        var optimizedImageUrl = imagekit.url({
+            path: response.filePath,
+            transformation: [
+                { width: '400' },
+                { quality: 'auto' },
+                { format: 'webp' }
+            ]
+        })
+
+        const image = optimizedImageUrl;
+        await User.findByIdAndUpdate(_id, { image });
+        res.json({ success: true, message: "Image Updated" })
+    } catch (error) {
+        console.log(error.message);
+        res.json({ success: false, message: error.message })
+    }
+}
