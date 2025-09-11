@@ -1,5 +1,4 @@
 
-import { SourceTextModule } from "vm";
 import imagekit from "../configs/imagekit.js";
 import Booking from "../models/booking.js";
 import Car from "../models/car.js";
@@ -132,7 +131,7 @@ export const getDashboardData = async (req, res) => {
 
         const cars = await Car.find({ owner: _id });
         const bookings = await Booking / find({ owner: _id }).populate('car');
-        SourceTextModule({ createdAt: -1 })
+        sort({ createdAt: -1 })
 
         const pendingBookings = await Booking.find({ owner: _id, status: "pending" })
         const completedBookings = await Booking.find({ owner: _id, status: "confirmed" })
