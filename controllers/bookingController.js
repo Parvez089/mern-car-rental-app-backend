@@ -1,4 +1,4 @@
-import Booking from "../models/booking"
+import Booking from "../models/booking.js"
 import Car from "../models/car.js";
 
 // Function to Check Availability of car for a given date
