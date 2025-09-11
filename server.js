@@ -4,6 +4,7 @@ import connectDB from "./configs/db.js";
 import "dotenv/config";
 import userRouter from "./routes/userRoutes.js";
 import ownerRouter from "./routes/ownerRoutes.js";
+import bookingRouter from "./routes/bookingRoutes.js";
 
 
 // Initialize Express App
@@ -20,6 +21,7 @@ app.use(express.json());
 app.get('/', (req,res)=> res.send("server is running"))
 app.use('/api/user', userRouter)
 app.use('/api/owner', ownerRouter)
+app.use('/api/booking', bookingRouter)
 
 const PORT = process.env.PORT || 3000;
 
